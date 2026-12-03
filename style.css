@@ -178,6 +178,30 @@ header p {
     font-family: 'MedievalSharp', cursive; font-size: 1.6rem; font-weight: bold;
     color: #fff; text-shadow: 0 0 10px #000, 0 0 10px var(--color); z-index: 3; pointer-events: none;
 }
+/* EFECTO DE RESALTADO MÁGICO (FOCO) */
+.house-card.highlighted {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--color);
+    /* Un resplandor mucho más fuerte */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .8), 0 0 50px var(--glow), inset 0 0 20px var(--glow);
+    animation: pulseHighlight 3s ease-in-out infinite;
+}
+
+.house-card.highlighted .house-logo {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 30px var(--glow);
+}
+
+.house-card.highlighted .tube {
+    border-color: var(--color);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 0 25px var(--glow);
+}
+
+@keyframes pulseHighlight {
+    0%, 100% { box-shadow: 0 15px 35px rgba(0, 0, 0, .8), 0 0 40px var(--glow), inset 0 0 15px var(--glow); }
+    50% { box-shadow: 0 15px 35px rgba(0, 0, 0, .8), 0 0 65px var(--glow), inset 0 0 35px var(--glow); }
+}
+
 
 @media (max-width: 768px){
     .header-columns { flex-direction: column; gap: 1.5rem; }
