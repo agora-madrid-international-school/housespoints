@@ -4,14 +4,18 @@
     --muted: #a89984;
     --gold: #d4af37;
 
-    --pegasus: #f2c33a;
-    --pegasus-glow: rgba(242, 195, 58, .65);
-    --dragon: #e03131;
-    --dragon-glow: rgba(224, 49, 49, .65);
-    --centauro: #2f9e44;
-    --centauro-glow: rgba(47, 158, 68, .65);
-    --kraken: #1c7ed6;
-    --kraken-glow: rgba(28, 126, 214, .65);
+    /* NUEVOS COLORES BASADOS EN LOS LOGOS */
+    --pegasus: #e5b54b; /* Amarillo mostaza */
+    --pegasus-glow: rgba(229, 181, 75, .65);
+    
+    --dragon: #c92a2a; /* Rojo intenso */
+    --dragon-glow: rgba(201, 42, 42, .65);
+    
+    --centauro: #5c9f4a; /* Verde brillante */
+    --centauro-glow: rgba(92, 159, 74, .65);
+    
+    --kraken: #35b3a5; /* Turquesa / Cian */
+    --kraken-glow: rgba(53, 179, 165, .65);
 }
 
 *{ box-sizing: border-box; margin: 0; padding: 0; }
@@ -95,7 +99,6 @@ header {
 .header-subtitle {
     font-family: 'MedievalSharp', cursive; color: var(--gold); font-size: 0.9rem;
     letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 0.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-    display: none;
 }
 h1 {
     font-size: clamp(1.6rem, 3.5vw, 2.5rem); font-weight: 900; letter-spacing: .05em;
@@ -121,24 +124,24 @@ header p {
     display: flex; flex-direction: column; align-items: center; position: relative;
     transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
 }
-
-/* RESALTADO CÍCLICO */
-.house-card.highlighted {
+.house-card:hover {
     transform: translateY(-10px);
     box-shadow: 0 12px 25px rgba(0, 0, 0, .7), 0 0 30px var(--glow);
     border-color: var(--color);
 }
 
-/* LOGOS SIN MEDALLÓN */
+/* NUEVO ESTILO PARA LOS LOGOS (Ahora son rectángulos) */
 .house-logo { 
-    width: 150px; 
-    height: 150px; 
-    object-fit: contain; 
+    width: 110px; 
+    height: auto; /* Mantiene la proporción vertical del logo */
+    aspect-ratio: 3 / 4; /* Fuerza el formato vertical de las imágenes */
+    object-fit: cover; 
     margin-bottom: 1rem; 
-    filter: drop-shadow(0 0 15px var(--glow)); 
+    border-radius: 8px; /* Bordes ligeramente redondeados */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 15px var(--glow); 
     transition: transform 0.3s ease;
 }
-.house-card.highlighted .house-logo { transform: scale(1.1); }
+.house-card:hover .house-logo { transform: scale(1.05); }
 
 .house-name {
     font-size: 1.4rem; font-weight: 700; color: var(--text-light);
@@ -174,14 +177,6 @@ header p {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
     font-family: 'MedievalSharp', cursive; font-size: 1.6rem; font-weight: bold;
     color: #fff; text-shadow: 0 0 10px #000, 0 0 10px var(--color); z-index: 3; pointer-events: none;
-    transition: font-size 0.4s ease, color 0.4s ease, text-shadow 0.4s ease;
-}
-
-/* PUNTOS RESALTADOS */
-.house-card.highlighted .points-display {
-    font-size: 2.1rem;
-    color: var(--color);
-    text-shadow: 0 0 10px #000, 0 0 15px var(--color), 0 0 25px var(--color);
 }
 
 @media (max-width: 768px){
