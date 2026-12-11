@@ -122,9 +122,9 @@ header {
     height: auto;
     object-fit: contain;
     
-    /* Quita el fondo blanco y le da brillo */
-    mix-blend-mode: multiply; 
-    filter: brightness(1.4) contrast(1.2) drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
+    /* Eliminamos mix-blend-mode y los filtros de brillo para que se vea el color original */
+    /* Solo dejamos una sombra dorada para el aura mágica */
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
     transition: transform 0.3s ease;
 }
 .school-logo:hover { transform: scale(1.05); }
