@@ -106,17 +106,24 @@ header {
 .header-columns { display: flex; align-items: center; justify-content: center; gap: 2rem; width: 100%; }
 .col { flex: 1; display: flex; flex-direction: column; align-items: center; max-width: 450px; }
 
-/* Logo del colegio */
+/* Contenedor del logo del colegio */
 .header-center {
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0 1rem;
+    flex-shrink: 0; /* Evita que el contenedor se estire de forma extraña */
 }
+
+/* EL ARREGLO ESTÁ AQUÍ: Forzamos un ancho de 160px */
 .school-logo {
-    max-width: 180px; /* Ajusta el tamaño si es necesario */
+    width: 160px !important; 
+    max-width: 160px !important;
     height: auto;
-    mix-blend-mode: multiply; /* Quita el fondo blanco */
+    object-fit: contain;
+    
+    /* Quita el fondo blanco y le da brillo */
+    mix-blend-mode: multiply; 
     filter: brightness(1.4) contrast(1.2) drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
     transition: transform 0.3s ease;
 }
@@ -157,11 +164,11 @@ header p {
     border-color: var(--color);
 }
 
-/* Logos de las casas (Formato rectangular) */
+/* Logos de las casas */
 .house-logo { 
     width: 110px; 
     height: auto; 
-    aspect-ratio: 3 / 4; /* Mantiene la proporción vertical */
+    aspect-ratio: 3 / 4; 
     object-fit: cover; 
     margin-bottom: 1rem; 
     border-radius: 8px; 
@@ -242,7 +249,8 @@ header p {
         padding: 1rem 0;
     }
     .school-logo {
-        max-width: 150px;
+        width: 130px !important;
+        max-width: 130px !important;
     }
     .audio-controls { bottom: 10px; right: 10px; padding: 6px 12px; }
     input[type="range"] { width: 60px; }
