@@ -6,10 +6,10 @@ const HIGHLIGHT_DURATION = 10000; // ms que cada casa permanece resaltada
 let highlightIndex = 0;
 
 const houses = {
-    centauro: { name: "Centauro",  points: 77, color: "var(--centauro)", glow: "var(--centauro-glow)", logo: "images/Centauro_cr.jpg" },
-    dragon:   { name: "Dragon",   points: 66, color: "var(--dragon)",   glow: "var(--dragon-glow)",   logo: "images/Dragon_cr.jpg" },
-    kraken:   { name: "Kraken",   points: 92, color: "var(--kraken)",   glow: "var(--kraken-glow)",   logo: "images/Kraken_cr.jpg" },
-    pegasus:  { name: "Pegasus",  points: 73, color: "var(--pegasus)",  glow: "var(--pegasus-glow)",  logo: "images/Pegasus_cr.jpg" }
+    centauro: { name: "Centauro",  points: 113, color: "var(--centauro)", glow: "var(--centauro-glow)", logo: "images/Centauro_cr.jpg" },
+    dragon:   { name: "Dragon",   points: 102, color: "var(--dragon)",   glow: "var(--dragon-glow)",   logo: "images/Dragon_cr.jpg" },
+    kraken:   { name: "Kraken",   points: 139, color: "var(--kraken)",   glow: "var(--kraken-glow)",   logo: "images/Kraken_cr.jpg" },
+    pegasus:  { name: "Pegasus",  points: 114, color: "var(--pegasus)",  glow: "var(--pegasus-glow)",  logo: "images/Pegasus_cr.jpg" }
     
 };
 
