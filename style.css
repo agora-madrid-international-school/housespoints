@@ -1,20 +1,23 @@
+/* =========================================================
+   VARIABLES Y COLORES
+   ========================================================= */
 :root{
     --text: #c9d3e8;
     --text-light: #f4ecd8;
     --muted: #a89984;
     --gold: #d4af37;
 
-    /* NUEVOS COLORES BASADOS EN LOS LOGOS */
-    --pegasus: #e5b54b; /* Amarillo mostaza */
+    /* Colores basados en los nuevos logos */
+    --pegasus: #e5b54b;
     --pegasus-glow: rgba(229, 181, 75, .65);
     
-    --dragon: #c92a2a; /* Rojo intenso */
+    --dragon: #c92a2a;
     --dragon-glow: rgba(201, 42, 42, .65);
     
-    --centauro: #5c9f4a; /* Verde brillante */
+    --centauro: #5c9f4a;
     --centauro-glow: rgba(92, 159, 74, .65);
     
-    --kraken: #35b3a5; /* Turquesa / Cian */
+    --kraken: #35b3a5;
     --kraken-glow: rgba(53, 179, 165, .65);
 }
 
@@ -38,6 +41,7 @@ body{
         url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.08"/></svg>');
 }
 
+/* Viñeta para oscurecer los bordes */
 body::after {
     content: '';
     position: fixed;
@@ -47,7 +51,9 @@ body::after {
     z-index: 0;
 }
 
-/* AUDIO */
+/* =========================================================
+   CONTROLES DE AUDIO
+   ========================================================= */
 .audio-controls {
     position: fixed; bottom: 20px; right: 20px; z-index: 100;
     display: flex; align-items: center; gap: 12px;
@@ -71,7 +77,9 @@ input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
 input[type="range"]::-moz-range-track { width: 100%; height: 6px; background: rgba(212, 175, 55, 0.25); border-radius: 3px; }
 input[type="range"]::-moz-range-thumb { height: 16px; width: 16px; border-radius: 50%; background: var(--gold); border: none; box-shadow: 0 0 10px rgba(212, 175, 55, 0.8); }
 
-/* VELAS */
+/* =========================================================
+   VELAS FLOTANTES
+   ========================================================= */
 .candles-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
 .candle {
     position: absolute; width: 6px; height: 28px;
@@ -88,14 +96,32 @@ input[type="range"]::-moz-range-thumb { height: 16px; width: 16px; border-radius
 @keyframes floatCandle { 0% { transform: translateY(0px); } 100% { transform: translateY(-30px); } }
 @keyframes flicker { 0% { transform: translateX(-50%) scale(1); opacity: 0.9; } 100% { transform: translateX(-50%) scale(1.1); opacity: 1; } }
 
-/* CABECERA */
+/* =========================================================
+   CABECERA Y LOGO CENTRAL
+   ========================================================= */
 header {
     position: relative; z-index: 1; text-align: center; margin-bottom: 4rem;
     width: 100%; max-width: 1100px; animation: fadeInDown 1.5s ease-out;
 }
-.header-columns { display: flex; align-items: center; justify-content: center; gap: 3rem; width: 100%; }
+.header-columns { display: flex; align-items: center; justify-content: center; gap: 2rem; width: 100%; }
 .col { flex: 1; display: flex; flex-direction: column; align-items: center; max-width: 450px; }
-.divider { width: 2px; height: 120px; background: linear-gradient(to bottom, transparent, var(--gold), transparent); opacity: 0.7; }
+
+/* Logo del colegio */
+.header-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+}
+.school-logo {
+    max-width: 180px; /* Ajusta el tamaño si es necesario */
+    height: auto;
+    mix-blend-mode: multiply; /* Quita el fondo blanco */
+    filter: brightness(1.4) contrast(1.2) drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
+    transition: transform 0.3s ease;
+}
+.school-logo:hover { transform: scale(1.05); }
+
 .header-subtitle {
     font-family: 'MedievalSharp', cursive; color: var(--gold); font-size: 0.9rem;
     letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 0.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
@@ -112,11 +138,12 @@ header p {
 }
 @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
 
-/* CONTENEDOR PRINCIPAL */
+/* =========================================================
+   CONTENEDOR PRINCIPAL Y TARJETAS
+   ========================================================= */
 .container { position: relative; z-index: 1; width: 100%; max-width: 1100px; display: flex; flex-direction: column; align-items: center; gap: 3rem; }
 .houses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; width: 100%; }
 
-/* TARJETAS DE CASAS */
 .house-card {
     background: linear-gradient(160deg, #231b15 0%, #110c08 100%);
     border: 1px solid rgba(212, 175, 55, 0.15);
@@ -130,14 +157,14 @@ header p {
     border-color: var(--color);
 }
 
-/* NUEVO ESTILO PARA LOS LOGOS (Ahora son rectángulos) */
+/* Logos de las casas (Formato rectangular) */
 .house-logo { 
     width: 110px; 
-    height: auto; /* Mantiene la proporción vertical del logo */
-    aspect-ratio: 3 / 4; /* Fuerza el formato vertical de las imágenes */
+    height: auto; 
+    aspect-ratio: 3 / 4; /* Mantiene la proporción vertical */
     object-fit: cover; 
     margin-bottom: 1rem; 
-    border-radius: 8px; /* Bordes ligeramente redondeados */
+    border-radius: 8px; 
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 15px var(--glow); 
     transition: transform 0.3s ease;
 }
@@ -148,7 +175,9 @@ header p {
     text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.2rem; text-shadow: 0 2px 5px rgba(0,0,0,0.8);
 }
 
-/* TUBO DE GEMAS */
+/* =========================================================
+   TUBO DE GEMAS
+   ========================================================= */
 .tube-wrapper { margin-top: 1.5rem; position: relative; display: flex; flex-direction: column; align-items: center; }
 .tube {
     width: 65px; height: 250px; background: rgba(0, 0, 0, 0.4);
@@ -178,34 +207,43 @@ header p {
     font-family: 'MedievalSharp', cursive; font-size: 1.6rem; font-weight: bold;
     color: #fff; text-shadow: 0 0 10px #000, 0 0 10px var(--color); z-index: 3; pointer-events: none;
 }
-/* EFECTO DE RESALTADO MÁGICO (FOCO) */
+
+/* =========================================================
+   EFECTO DE FOCO MÁGICO (RESALTADO)
+   ========================================================= */
 .house-card.highlighted {
     transform: translateY(-10px) scale(1.02);
     border-color: var(--color);
-    /* Un resplandor mucho más fuerte */
     box-shadow: 0 15px 35px rgba(0, 0, 0, .8), 0 0 50px var(--glow), inset 0 0 20px var(--glow);
     animation: pulseHighlight 3s ease-in-out infinite;
 }
-
 .house-card.highlighted .house-logo {
     transform: scale(1.1);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 30px var(--glow);
 }
-
 .house-card.highlighted .tube {
     border-color: var(--color);
     box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 0 25px var(--glow);
 }
-
 @keyframes pulseHighlight {
     0%, 100% { box-shadow: 0 15px 35px rgba(0, 0, 0, .8), 0 0 40px var(--glow), inset 0 0 15px var(--glow); }
     50% { box-shadow: 0 15px 35px rgba(0, 0, 0, .8), 0 0 65px var(--glow), inset 0 0 35px var(--glow); }
 }
 
-
+/* =========================================================
+   DISEÑO RESPONSIVE (MÓVILES)
+   ========================================================= */
 @media (max-width: 768px){
-    .header-columns { flex-direction: column; gap: 1.5rem; }
-    .divider { width: 80%; height: 2px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+    .header-columns { 
+        flex-direction: column; 
+        gap: 1.5rem; 
+    }
+    .header-center {
+        padding: 1rem 0;
+    }
+    .school-logo {
+        max-width: 150px;
+    }
     .audio-controls { bottom: 10px; right: 10px; padding: 6px 12px; }
     input[type="range"] { width: 60px; }
 }
