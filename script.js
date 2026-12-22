@@ -8,7 +8,7 @@ let highlightIndex = 0;
 /* 📅 FECHA DE ÚLTIMA ACTUALIZACIÓN (EDITAR A MANO cada semana)
    Cambiar esta fecha hace que se ignore la localStorage anterior
    y se carguen los puntos frescos definidos aquí abajo.          */
-const LAST_UPDATED = "25/12/2025";
+const LAST_UPDATED = "22/12/2026";
 
 /* houses[key].points      → total acumulado (ya incluye la semana actual)
    houses[key].weeklyGain  → puntos ganados ESTA semana (badge flotante)  */
