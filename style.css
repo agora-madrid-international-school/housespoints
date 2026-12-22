@@ -212,23 +212,22 @@ header p {
 
 /* =========================================================
    BADGE FLOTANTE: PUNTOS GANADOS ESTA SEMANA
-   (colocado en la esquina superior derecha, sobresaliendo
-    ligeramente por encima del borde de la tarjeta para no
-    pisar nunca el logo)
+   - Color propio de cada casa (var(--color) heredado de .house-card)
+   - Tamaño ligeramente mayor que la versión anterior
    ========================================================= */
 .weekly-gain {
     position: absolute;
-    top: -12px;
+    top: -14px;
     right: 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1px;
-    padding: 5px 10px 4px;
-    background: linear-gradient(160deg, rgba(0, 0, 0, 0.9), rgba(20, 15, 10, 0.95));
+    gap: 2px;
+    padding: 7px 12px 6px;
+    background: linear-gradient(160deg, rgba(0, 0, 0, 0.92), rgba(20, 15, 10, 0.96));
     border: 1px solid var(--color);
-    border-radius: 12px;
-    box-shadow: 0 0 14px var(--glow), 0 4px 10px rgba(0, 0, 0, 0.7);
+    border-radius: 14px;
+    box-shadow: 0 0 16px var(--glow), 0 4px 12px rgba(0, 0, 0, 0.75);
     font-family: 'MedievalSharp', cursive;
     line-height: 1;
     z-index: 5;
@@ -236,19 +235,21 @@ header p {
     animation: weeklyFloat 3s ease-in-out infinite;
 }
 .weekly-gain .wg-arrow {
-    font-size: 0.5rem;
-    color: #7cf07c;
+    font-size: 0.6rem;
+    color: var(--color);
     line-height: 1;
+    filter: drop-shadow(0 0 4px var(--glow));
 }
 .weekly-gain .wg-value {
-    font-size: 1.05rem;
+    font-size: 1.25rem;
     font-weight: 700;
-    color: #86efac;
+    color: var(--color);
     line-height: 1;
-    text-shadow: 0 0 10px rgba(134, 239, 172, 0.7);
+    text-shadow: 0 0 10px var(--glow), 0 0 3px var(--color);
+    letter-spacing: 0.02em;
 }
 .weekly-gain .wg-label {
-    font-size: 0.48rem;
+    font-size: 0.5rem;
     color: var(--muted);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -341,12 +342,13 @@ header p {
     }
     .update-icon { font-size: 0.85rem; }
 
-    /* Badge semanal más compacto en móvil */
+    /* Badge semanal más compacto en móvil, pero manteniendo color de casa */
     .weekly-gain {
-        top: -10px;
+        top: -12px;
         right: 10px;
-        padding: 4px 8px 3px;
+        padding: 5px 9px 4px;
     }
-    .weekly-gain .wg-value { font-size: 0.95rem; }
-    .weekly-gain .wg-label { font-size: 0.44rem; }
+    .weekly-gain .wg-value { font-size: 1.1rem; }
+    .weekly-gain .wg-arrow { font-size: 0.55rem; }
+    .weekly-gain .wg-label { font-size: 0.46rem; }
 }
