@@ -5,22 +5,40 @@ const MAX_CAPACITY = 500;
 const HIGHLIGHT_DURATION = 10000; // ms que cada casa permanece resaltada
 let highlightIndex = 0;
 
+/* 📅 FECHA DE ÚLTIMA ACTUALIZACIÓN (EDITAR A MANO cada semana)
+   Cambiar esta fecha hace que se ignore la localStorage anterior
+   y se carguen los puntos frescos definidos aquí abajo.          */
+const LAST_UPDATED = "25/12/2025";
+
+/* houses[key].points      → total acumulado (ya incluye la semana actual)
+   houses[key].weeklyGain  → puntos ganados ESTA semana (badge flotante)  */
 const houses = {
-    centauro: { name: "Centauro",  points: 173, color: "var(--centauro)", glow: "var(--centauro-glow)", logo: "images/Centauro_cr.jpg" },
-    dragon:   { name: "Dragon",   points: 140, color: "var(--dragon)",   glow: "var(--dragon-glow)",   logo: "images/Dragon_cr.jpg" },
-    kraken:   { name: "Kraken",   points: 206, color: "var(--kraken)",   glow: "var(--kraken-glow)",   logo: "images/Kraken_cr.jpg" },
-    pegasus:  { name: "Pegasus",  points: 161, color: "var(--pegasus)",  glow: "var(--pegasus-glow)",  logo: "images/Pegasus_cr.jpg" }
-    
+    centauro: { name: "Centauro", points: 214, weeklyGain: 41, color: "var(--centauro)", glow: "var(--centauro-glow)", logo: "images/Centauro_cr.jpg" },
+    dragon:   { name: "Dragon",   points: 167, weeklyGain: 27, color: "var(--dragon)",   glow: "var(--dragon-glow)",   logo: "images/Dragon_cr.jpg" },
+    kraken:   { name: "Kraken",   points: 243, weeklyGain: 37, color: "var(--kraken)",   glow: "var(--kraken-glow)",   logo: "images/Kraken_cr.jpg" },
+    pegasus:  { name: "Pegasus",  points: 196, weeklyGain: 35, color: "var(--pegasus)",  glow: "var(--pegasus-glow)",  logo: "images/Pegasus_cr.jpg" }
 };
 
-// Cargar puntos guardados en el navegador (localStorage)
-const storedPoints = JSON.parse(localStorage.getItem('housePoints'));
+/* La clave de localStorage incluye la fecha → cada actualización parte de cero */
+const STORAGE_KEY = `housePoints_${LAST_UPDATED}`;
+
+const storedPoints = JSON.parse(localStorage.getItem(STORAGE_KEY));
 if (storedPoints) {
     for (let house in houses) {
-        if (storedPoints[house] !== undefined) {
-            houses[house].points = storedPoints[house];
+        if (storedPoints[house]) {
+            if (storedPoints[house].points !== undefined) houses[house].points = storedPoints[house].points;
+            if (storedPoints[house].weeklyGain !== undefined) houses[house].weeklyGain = storedPoints[house].weeklyGain;
         }
     }
+}
+
+/* Guardar en localStorage (helper usado por updatePoints / updateWeeklyGain) */
+function saveToStorage() {
+    const data = {};
+    for (let key in houses) {
+        data[key] = { points: houses[key].points, weeklyGain: houses[key].weeklyGain };
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
 /* =========================================================
@@ -31,6 +49,7 @@ const candlesLayer = document.getElementById('candlesLayer');
 const bgMusic = document.getElementById('bgMusic');
 const muteBtn = document.getElementById('muteBtn');
 const volumeSlider = document.getElementById('volumeSlider');
+const lastUpdatedEl = document.getElementById('last-updated');
 
 /* =========================================================
    3. FONDO: VELAS FLOTANTES
@@ -109,8 +128,18 @@ function renderHouses() {
         houseEl.className = 'house-card';
         houseEl.style.setProperty('--color', house.color);
         houseEl.style.setProperty('--glow', house.glow);
-        
+
+        // Badge flotante solo si hay ganancia esta semana
+        const weeklyBadge = (house.weeklyGain && house.weeklyGain > 0) ? `
+            <div class="weekly-gain" title="Points gained this week / Puntos ganados esta semana">
+                <span class="wg-arrow">▲</span>
+                <span class="wg-value">+${house.weeklyGain}</span>
+                <span class="wg-label">this week</span>
+            </div>
+        ` : '';
+
         houseEl.innerHTML = `
+            ${weeklyBadge}
             <img src="${house.logo}" alt="Logo de ${house.name}" class="house-logo">
             <div class="house-name">
                 ${house.name}
@@ -131,18 +160,21 @@ function renderHouses() {
 }
 
 /* =========================================================
-   6. FUNCIÓN PARA ACTUALIZAR PUNTOS POR CONSOLA (Opcional)
+   6. ACTUALIZAR PUNTOS / GANANCIA SEMANAL (desde consola)
    ========================================================= */
 function updatePoints(houseKey, newPoints) {
     if (houses[houseKey]) {
         houses[houseKey].points = newPoints;
-        localStorage.setItem('housePoints', JSON.stringify({
-            dragon: houses.dragon.points,
-            kraken: houses.kraken.points,
-            pegasus: houses.pegasus.points,
-            centauro: houses.centauro.points
-        }));
-        renderHouses(); 
+        saveToStorage();
+        renderHouses();
+    }
+}
+
+function updateWeeklyGain(houseKey, newGain) {
+    if (houses[houseKey]) {
+        houses[houseKey].weeklyGain = newGain;
+        saveToStorage();
+        renderHouses();
     }
 }
 
@@ -162,10 +194,13 @@ function highlightNextHouse() {
 }
 
 /* =========================================================
-   8. INICIALIZACIÓN (Al final del archivo)
+   8. INICIALIZACIÓN
    ========================================================= */
+// Mostrar la fecha de última actualización en la cabecera
+if (lastUpdatedEl) lastUpdatedEl.textContent = LAST_UPDATED;
+
 // Dibujar al cargar la página
 renderHouses();
 
-// Iniciar el ciclo
+// Iniciar el ciclo de resaltado
 setInterval(highlightNextHouse, HIGHLIGHT_DURATION);
