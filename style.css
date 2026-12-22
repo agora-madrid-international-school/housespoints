@@ -10,13 +10,13 @@
     /* Colores basados en los nuevos logos */
     --pegasus: #e5b54b;
     --pegasus-glow: rgba(229, 181, 75, .65);
-    
+
     --dragon: #c92a2a;
     --dragon-glow: rgba(201, 42, 42, .65);
-    
+
     --centauro: #5c9f4a;
     --centauro-glow: rgba(92, 159, 74, .65);
-    
+
     --kraken: #35b3a5;
     --kraken-glow: rgba(53, 179, 165, .65);
 }
@@ -112,18 +112,14 @@ header {
     align-items: center;
     justify-content: center;
     padding: 0 1rem;
-    flex-shrink: 0; /* Evita que el contenedor se estire de forma extraña */
+    flex-shrink: 0;
 }
 
-/* EL ARREGLO ESTÁ AQUÍ: Forzamos un ancho de 160px */
 .school-logo {
     width: 160px !important; 
     max-width: 160px !important;
     height: auto;
     object-fit: contain;
-    
-    /* Eliminamos mix-blend-mode y los filtros de brillo para que se vea el color original */
-    /* Solo dejamos una sombra dorada para el aura mágica */
     filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
     transition: transform 0.3s ease;
 }
@@ -144,6 +140,38 @@ header p {
     letter-spacing: .05em; font-style: italic; text-shadow: 0 2px 5px rgba(0,0,0,0.8); line-height: 1.4;
 }
 @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* =========================================================
+   FECHA DE ACTUALIZACIÓN
+   ========================================================= */
+.update-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.75rem;
+    padding: 7px 20px;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 30px;
+    font-family: 'MedievalSharp', cursive;
+    font-size: 0.85rem;
+    color: var(--text);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.6), inset 0 0 14px rgba(212, 175, 55, 0.08);
+    backdrop-filter: blur(4px);
+}
+.update-info strong {
+    color: var(--gold);
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+    letter-spacing: 0.1em;
+}
+.update-icon {
+    font-size: 1rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 5px rgba(255, 183, 3, 0.75));
+}
 
 /* =========================================================
    CONTENEDOR PRINCIPAL Y TARJETAS
@@ -180,6 +208,56 @@ header p {
 .house-name {
     font-size: 1.4rem; font-weight: 700; color: var(--text-light);
     text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.2rem; text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+}
+
+/* =========================================================
+   BADGE FLOTANTE: PUNTOS GANADOS ESTA SEMANA
+   (colocado en la esquina superior derecha, sobresaliendo
+    ligeramente por encima del borde de la tarjeta para no
+    pisar nunca el logo)
+   ========================================================= */
+.weekly-gain {
+    position: absolute;
+    top: -12px;
+    right: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 5px 10px 4px;
+    background: linear-gradient(160deg, rgba(0, 0, 0, 0.9), rgba(20, 15, 10, 0.95));
+    border: 1px solid var(--color);
+    border-radius: 12px;
+    box-shadow: 0 0 14px var(--glow), 0 4px 10px rgba(0, 0, 0, 0.7);
+    font-family: 'MedievalSharp', cursive;
+    line-height: 1;
+    z-index: 5;
+    pointer-events: none;
+    animation: weeklyFloat 3s ease-in-out infinite;
+}
+.weekly-gain .wg-arrow {
+    font-size: 0.5rem;
+    color: #7cf07c;
+    line-height: 1;
+}
+.weekly-gain .wg-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #86efac;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(134, 239, 172, 0.7);
+}
+.weekly-gain .wg-label {
+    font-size: 0.48rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-top: 1px;
+}
+@keyframes weeklyFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
 }
 
 /* =========================================================
@@ -254,4 +332,21 @@ header p {
     }
     .audio-controls { bottom: 10px; right: 10px; padding: 6px 12px; }
     input[type="range"] { width: 60px; }
+
+    /* Ajustes de la fecha en móvil */
+    .update-info {
+        font-size: 0.75rem;
+        padding: 6px 14px;
+        gap: 0.4rem;
+    }
+    .update-icon { font-size: 0.85rem; }
+
+    /* Badge semanal más compacto en móvil */
+    .weekly-gain {
+        top: -10px;
+        right: 10px;
+        padding: 4px 8px 3px;
+    }
+    .weekly-gain .wg-value { font-size: 0.95rem; }
+    .weekly-gain .wg-label { font-size: 0.44rem; }
 }
